@@ -10,8 +10,9 @@ Il marche pour n'importe quel métier (product designer, design system manager, 
 
 ## Ce que fait Job Radar
 
-- **Lit** une sélection de job boards et de recherches web adaptée à ton métier : Free-Work, FreelanceRadar, Welcome to the Jungle, Himalayas, We Work Remotely, et d'autres.
-- **Trie** : il garde ton métier et tes contrats, écarte les offres expirées, hors zone ou en double.
+- **Lit** une sélection de job boards, de flux datés et de recherches web adaptée à ton métier : Free-Work, FreelanceRadar, We Work Remotely, Dribbble, Freelance-Informatique, et d'autres.
+- **Vérifie** chaque offre avant de te la montrer : il ouvre sa page, cherche les signes de clôture et exige une date de publication récente (30 jours par défaut). Il revérifie aussi les offres déjà affichées et retire celles qui ont expiré.
+- **Trie** : il garde ton métier et tes contrats, écarte les offres hors zone ou en double.
 - **Note** chaque offre selon un barème transparent : télétravail, rémunération (TJM ou salaire), sujet, séniorité, fraîcheur. Chaque note est accompagnée d'une phrase honnête qui explique pourquoi.
 - **Affiche** un tableau de bord avec des filtres, ton suivi (« à postuler », « postulé », « entretien »…) et une vue **Marché** : rémunérations affichées, compétences les plus demandées, part du full remote.
 - **Te prévient** sur ton téléphone quand une nouvelle offre dépasse ton seuil (70 par défaut), et reste silencieux sinon.
@@ -31,6 +32,8 @@ Job Radar ne postule jamais à ta place, ne contacte personne et ne se connecte 
 Claude te pose cinq ou six questions (métier, contrats, ville et télétravail, rémunération, points forts). Il crée ensuite ton tableau de bord, fait un premier passage et programme la veille quotidienne.
 
 Il te faut un compte Claude qui donne accès aux skills, aux artifacts et aux tâches planifiées. Chaque passage consomme de l'usage de **ton** compte.
+
+**Mettre à jour** : retélécharge [`dist/job-radar.zip`](dist/job-radar.zip) et remplace l'ancien skill dans tes réglages. Ton tableau de bord, ton suivi et ta veille du matin restent en place. Si tu avais installé une version antérieure à la 1.1, écris ensuite « Mets à jour ma config Job Radar » pour appliquer les nouvelles règles de fraîcheur à tes sources. Le détail des versions est dans [CHANGELOG.md](CHANGELOG.md).
 
 ### Dans Claude Code
 
@@ -67,7 +70,8 @@ Tout se règle en parlant à Claude : « ajoute les CDI », « monte mon planche
 
 ## Limites (à connaître avant de s'y fier)
 
-- **Couverture partielle.** Certains sites refusent la lecture automatique, d'autres n'affichent ni lien direct ni rémunération. Job Radar dégrossit ta veille, il ne la remplace pas : LinkedIn, Malt et ton réseau restent à faire à la main.
+- **Couverture partielle.** Certains sites refusent la lecture automatique (Welcome to the Jungle, HelloWork, France Travail, APEC…), d'autres n'affichent ni lien direct ni rémunération. Job Radar dégrossit ta veille, il ne la remplace pas : LinkedIn, Malt et ton réseau restent à faire à la main.
+- **Peu d'offres, mais vivantes.** Une offre sans date fiable ou avec un signe de clôture est écartée. Les premiers passages peuvent donc remonter peu d'offres : c'est voulu.
 - **Le score est une aide, pas un verdict.** Il dépend de ce que l'annonce affiche. Une offre sans rémunération indiquée part avec moins de points.
 - **Les sites changent.** Une adresse de source peut casser. Job Radar le signale dans la note du passage, et les contributions au [catalogue de sources](skills/job-radar/references/sources.md) sont bienvenues.
 - **Coût.** Un passage lit des dizaines de pages. Il consomme de l'usage sur ton compte Claude, et pas qu'un peu.

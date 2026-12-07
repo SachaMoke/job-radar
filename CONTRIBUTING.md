@@ -4,7 +4,7 @@ Merci ! Les contributions les plus utiles sont souvent les plus simples.
 
 ## Ajouter ou corriger une source
 
-1. Vérifie que la page est publique (lisible sans connexion) et qu'elle liste bien des offres.
+1. Vérifie que la page est publique (lisible sans connexion), qu'elle liste bien des offres, et que ces offres sont récentes et datées. Une source qui affiche des offres sans date ou déjà expirées fait plus de mal que de bien.
 2. Ajoute une ligne dans [`skills/job-radar/references/sources.md`](skills/job-radar/references/sources.md) avec le nom, les contrats couverts, un préfixe court et unique pour les identifiants, et une note sur ce qu'on y trouve. Indique la date de vérification si tu donnes une adresse précise.
 3. Ne propose jamais de technique de contournement : un site qui refuse la lecture automatique est simplement sauté.
 
