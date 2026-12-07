@@ -255,7 +255,7 @@
   const STATUSES = [["","— Statut —"],["apostuler","À postuler"],["postule","Postulé"],["relance","Relancé"],["entretien","Entretien"],["refuse","Refusé"],["ecarte","Écarté"]];
   const CT_LABEL = { freelance:"Freelance", cdi:"CDI", cdd:"CDD", alternance:"Alternance", stage:"Stage", interim:"Intérim", unknown:"Contrat ?" };
   const DEFAULT_CFG = { jobTitle:"", contracts:["freelance"], tjm:{floor:null,target:null}, salary:{floor:null,target:null},
-    strengths:[], vocab:[], notifyThreshold:70, channels:[] };
+    strengths:[], vocab:[], notifyThreshold:70, maxAgeDays:30, channels:[] };
   const state = { missions:[], statuses:{}, runs:[], cfg:DEFAULT_CFG, filter:"all", ct:"", q:"", sort:"score", scope:"all",
     db:null, canWrite:true, mode:"loading" };
   const $ = (id) => document.getElementById(id);
@@ -282,7 +282,21 @@
   const payFloor = (m) => isFreelance(m) ? cfg().tjm?.floor : cfg().salary?.floor;
   const payOk = (m) => { const f = payFloor(m), v = payTop(m); return !!(f && v && v >= f); };
 
-  const active = () => state.missions.filter(m => m.active !== false);
+  // Une offre est « vivante » si elle est active, récente et sans date limite passée.
+  // Les configs sans champ version (avant la 1.1) passent à 30 jours, comme le passage quotidien.
+  const maxAge = () => cfg().version ? (cfg().maxAgeDays || 30) : 30;
+  const PIPE = ["apostuler","postule","relance","entretien"];
+  const isLive = (m) => {
+    if (m.active === false) return false;
+    const p = daysAgo(m.published), f = daysAgo(m.firstSeen), e = daysAgo(m.expires);
+    if (p !== null ? p > maxAge() : (f !== null && f > maxAge())) return false;
+    if (e !== null && e > 0) return false;
+    return true;
+  };
+  const inPipe = (m) => PIPE.includes(state.statuses[m.id]);
+  const live = () => state.missions.filter(isLive);
+  // Liste affichée : offres vivantes, plus celles que l'utilisateur suit (marquées expirées si besoin).
+  const active = () => state.missions.filter(m => isLive(m) || inPipe(m));
   const threshold = () => cfg().notifyThreshold || 70;
 
   function filtered(){
@@ -296,8 +310,8 @@
     if (state.ct) list = list.filter(m => contractOf(m) === state.ct);
     if (state.q){ const q = state.q.toLowerCase(); list = list.filter(m => [m.title,m.company,m.source,m.why,(m.tags||[]).join(" "),(m.skills||[]).join(" "),m.location].join(" ").toLowerCase().includes(q)); }
     const s = state.sort;
-    list.sort((a,b) => s==="date" ? String(b.published||b.firstSeen||"").localeCompare(String(a.published||a.firstSeen||""))
-      : s==="pay" ? (payOk(b)-payOk(a)) || (payTop(b)-payTop(a)) : (b.score||0)-(a.score||0));
+    list.sort((a,b) => (isLive(b) - isLive(a)) || (s==="date" ? String(b.published||b.firstSeen||"").localeCompare(String(a.published||a.firstSeen||""))
+      : s==="pay" ? (payOk(b)-payOk(a)) || (payTop(b)-payTop(a)) : (b.score||0)-(a.score||0)));
     return list;
   }
 
@@ -314,7 +328,7 @@
   }
 
   function renderKpis(){
-    const a = active();
+    const a = live();
     const fresh = a.filter(m => { const n = daysAgo(m.published); return n!==null && n<=7; }).length;
     const pipe = Object.values(state.statuses).filter(v => ["apostuler","postule","relance","entretien"].includes(v)).length;
     $("kpis").innerHTML = [
@@ -343,9 +357,10 @@
     $("list").innerHTML = list.map((m,i) => {
       const sc = m.score||0, cls = sc>=threshold()?"s-hi":sc>=50?"s-mid":"s-lo";
       const n = daysAgo(m.published || m.firstSeen), isNew = n!==null && n<=3;
-      const pt = payText(m), st = state.statuses[m.id]||"", url = safeUrl(m.url);
+      const pt = payText(m), st = state.statuses[m.id]||"", url = safeUrl(m.url), dead = !isLive(m);
       const remoteLbl = {full:"Full remote", partial:"Télétravail partiel", onsite:"Sur site"}[m.remote] || "Remote ?";
       const tags = [
+        dead ? `<span class="tag lo">Offre expirée</span>` : "",
         cfg().contracts?.length > 1 || !isFreelance(m) ? `<span class="tag ct">${esc(CT_LABEL[contractOf(m)]||contractOf(m))}</span>` : "",
         `<span class="tag ${m.remote==="full"?"ok":""}">${remoteLbl}</span>`,
         pt ? `<span class="tag ${payFloor(m) ? (payOk(m)?"ok":"lo") : ""}">${esc(pt)}</span>` : `<span class="tag">Rémunération non affichée</span>`,
@@ -353,10 +368,10 @@
         ...(m.tags||[]).filter(t => ![lc(CT_LABEL[contractOf(m)]), lc(m.duration)].includes(lc(t))).slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`)
       ].join("");
       const opts = STATUSES.map(([v,l]) => `<option value="${v}" ${v===st?"selected":""}>${l}</option>`).join("");
-      return `<article class="m ${st==="ecarte"||st==="refuse"?"dim":""}" style="animation-delay:${Math.min(i,12)*35}ms">
+      return `<article class="m ${st==="ecarte"||st==="refuse"||dead?"dim":""}" style="animation-delay:${Math.min(i,12)*35}ms">
         <div class="score ${cls}">${sc}<small>MATCH</small></div>
         <div>
-          <h3>${esc(m.title)}${isNew?'<span class="new">NOUVEAU</span>':""}</h3>
+          <h3>${esc(m.title)}${isNew&&!dead?'<span class="new">NOUVEAU</span>':""}</h3>
           <div class="meta">${esc(m.company||"Entreprise non nommée")} · ${esc(m.location||"Lieu non précisé")} · via ${esc(m.source||"?")}</div>
           <div class="tags">${tags}</div>
           ${m.why?`<p class="why">${esc(m.why)}</p>`:""}
@@ -364,7 +379,7 @@
         <div class="side">
           ${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Voir l'offre ↗</a>`:""}
           <select class="status" data-id="${esc(m.id)}" ${canEdit?"":"disabled"} aria-label="Statut">${opts}</select>
-          <span class="date">publiée ${rel(m.published)}</span>
+          <span class="date">publiée ${rel(m.published)}${m.lastChecked ? `<br>vérifiée ${rel(m.lastChecked)}` : ""}</span>
         </div>
       </article>`;
     }).join("");
@@ -372,7 +387,7 @@
 
   function renderUpdated(){
     const last = state.runs[0], d = last && last.at ? new Date(last.at) : null;
-    $("updated").innerHTML = `<span class="dot"></span>${d && !isNaN(d) ? "Mis à jour le "+d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}) : "En attente du premier passage"}<br>${last ? `${esc(last.added ?? 0)} ajoutée(s) · ${esc(last.checked ?? "?")} source(s) lues` : ""}`;
+    $("updated").innerHTML = `<span class="dot"></span>${d && !isNaN(d) ? "Mis à jour le "+d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}) : "En attente du premier passage"}<br>${last ? `${esc(last.added ?? 0)} ajoutée(s)${last.deactivated ? ` · ${esc(last.deactivated)} expirée(s) retirée(s)` : ""} · ${esc(last.checked ?? "?")} source(s) lues` : ""}`;
   }
 
   /* ---------- Vue Marché ---------- */
@@ -413,7 +428,7 @@
   }
 
   function renderMarket(){
-    const all = state.scope==="active" ? active() : state.missions, N = all.length;
+    const all = state.scope==="active" ? live() : state.missions, N = all.length;
     $("mk-scope-txt").textContent = N ? `Calculé en direct sur ${N} offre${N>1?"s":""} ${state.scope==="active"?"encore actives":"repérées depuis le début, actives ou expirées"}.` : "Les statistiques apparaissent dès que des offres sont en base.";
     if (!N){ ["mk-kpis","mk-pay","mk-skills","mk-contract","mk-remote","mk-src"].forEach(id => $(id).innerHTML=""); return; }
 
