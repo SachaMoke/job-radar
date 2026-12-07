@@ -19,7 +19,8 @@ Le score (0 à 100) dit à quel point une offre correspond au profil enregistré
 | **Sujet** : métier visé (`jobs`), points forts (`strengths`) ou secteurs aimés (`sectorsLiked`) au cœur de l'offre | +10 |
 | **Séniorité** égale ou proche de celle du profil | +5 |
 | **Décalage** : autre métier, l'un des `exclude`, séniorité nettement plus basse, ou secteur dans `sectorsAvoided` | −15 |
-| **Fraîcheur** : publiée il y a plus de 45 jours | −10 |
+| **Fraîcheur** : publiée il y a 7 jours au plus | +5 |
+| publiée il y a plus de 21 jours | −10 |
 | **Contrat** non souhaité (absent de `contracts`) | ne pas ajouter l'offre |
 
 ## Le champ `why`
@@ -39,8 +40,10 @@ Une ou deux phrases honnêtes, adressées à l'utilisateur en le tutoyant, qui d
 | `tjmMin`, `tjmMax` | nombres en €/jour, freelance seulement, omis si inconnus |
 | `salaryMin`, `salaryMax` | nombres en € brut par an, omis si inconnus |
 | `duration` | texte (« 6 mois renouvelables », « CDI »…) |
-| `published` | `AAAA-MM-JJ`, date de publication, omise si inconnue |
+| `published` | `AAAA-MM-JJ`, date de publication. Obligatoire : une offre sans date fiable n'entre pas en base |
+| `expires` | `AAAA-MM-JJ`, date limite de candidature si l'offre en donne une, sinon omise |
 | `firstSeen` | `AAAA-MM-JJ`, date du jour du passage |
+| `lastChecked` | `AAAA-MM-JJ`, date de lecture de la page de détail lors du dernier contrôle d'ouverture |
 | `tags` | 2 à 3 mots-clés courts |
 | `skills` | compétences demandées, en minuscules, prises dans `vocab` de la config |
 | `seniority` | `junior` \| `confirmé` \| `senior` \| `lead` \| `unknown` |

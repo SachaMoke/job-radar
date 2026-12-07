@@ -1,43 +1,51 @@
 # Catalogue de sources
 
-Point de départ pour composer la liste `sources` et `searchQueries` d'un profil. Les adresses marquées ✅ ont été vérifiées en novembre 2026. Pour les autres, trouve la bonne page de catégorie ou de recherche en ouvrant le site (ou avec une recherche `site:`), puis enregistre-la dans la config. Les sites changent : si une page ne répond plus, cherche sa nouvelle adresse au passage suivant et signale-le dans la note du passage (`runs`).
+Point de départ pour composer la liste `sources` et `searchQueries` d'un profil. Chaque source a été testée le **7 décembre 2026** avec l'outil de lecture web de Claude :
 
-**Règle commune** : on lit seulement ce qui est public, sans connexion. Si un site refuse la lecture automatique, on passe au suivant.
+- ✅ lisible, avec des offres récentes et datées ;
+- ⚠️ lisible, mais avec un piège à connaître (à recopier dans le champ `note` de la source) ;
+- ❌ à ne pas mettre dans `sources` : lecture refusée, page vide ou copies trop anciennes.
 
-## Plateformes généralistes France
+Les sites changent. Pendant la configuration, chaque source est testée de nouveau (voir `references/setup.md`). Pendant un passage, une source qui ne répond plus ou ne sert que des copies anciennes est signalée dans la note du passage (`runs`).
 
-| Source | Contrats | Préfixe | Notes |
-|---|---|---|---|
-| Free-Work | freelance, CDI | `fw` | Très fourni en tech, product, design, data. ✅ `https://www.free-work.com/fr/tech-it/jobs/design`, ✅ `https://www.free-work.com/fr/tech-it/jobs/product-design` (`?page=N` pour paginer). Autres métiers : catégorie voisine sous `/fr/tech-it/jobs/`. TJM souvent affiché. |
-| FreelanceRadar | freelance | `fr` | Agrège des missions de plusieurs plateformes. ✅ `https://www.freelanceradar.co/missions/ux-ui-designer/remote` ; adapter le métier et le lieu dans l'adresse. |
-| Freelance-Informatique | freelance | `fi` | Beaucoup d'ESN et de grands comptes. ✅ `https://www.freelance-informatique.fr/freelance-ux-design-2469`, ✅ `https://www.freelance-informatique.fr/freelance-ui-design-2899`. TJM rarement affiché ; ouvrir chaque mission pour le lieu et le télétravail. |
-| Welcome to the Jungle | CDI, CDD, freelance, stage | `wttj` | Recherche par métier et contrat. Les offres expirées affichent « n'est plus disponible ». |
-| HelloWork | CDI, CDD, intérim | `hw` | Généraliste, bon pour les métiers hors tech. |
-| APEC | CDI, CDD (cadres) | `apec` | Peut demander une recherche interactive. Si la liste n'est pas lisible, passe. |
-| France Travail | tous | `ft` | Très large, beaucoup de doublons d'autres sites. |
-| LeHibou | freelance | `lh` | Missions IT et digital, parfois en Belgique : vérifier le pays. |
-| Collective.work | freelance | `cw` | Missions product, design, tech. Certaines annonces sont relayées sur arc.dev. |
-| Crème de la Crème | freelance | `cdc` | Pages mission parfois publiques (`site:cremedelacreme.io`). |
-| Wizbii | CDI, alternance, stage, freelance | `wz` | Relaie aussi des missions d'autres plateformes. |
+**Règle commune** : on lit seulement ce qui est public, sans connexion. Si un site refuse la lecture automatique, on passe au suivant, sans contournement.
 
-## International en remote (garder seulement ce qui est ouvert à la France ou à l'Europe)
+## Sources recommandées
 
-| Source | Contrats | Préfixe | Notes |
-|---|---|---|---|
-| Dribbble Jobs | freelance, CDI | `dr` | Design. ✅ `https://dribbble.com/jobs?anywhere=true&job_type=freelance` ; ouvrir l'offre pour vérifier le type de contrat. |
-| Himalayas | contrat, CDI | `hm` | ✅ `https://himalayas.app/jobs/contractor-product-designer`. Beaucoup d'offres limitées à un pays : lire la restriction de lieu et la date « Apply before ». |
-| We Work Remotely | contrat, CDI | `wwr` | ✅ `https://weworkremotely.com/categories/remote-design-jobs` ; autres catégories pour dev, produit, marketing… |
-| IxDF Jobs | freelance, CDI | `ixdf` | Design et UX. Remontent bien par recherche web. |
-| Remotive, RemoteOK, Arc.dev | contrat, CDI | `rmt`, `rok`, `arc` | Tech et produit. Vérifier l'éligibilité géographique. |
+| Source | Contrats | Préfixe | État | Adresses et notes |
+|---|---|---|---|---|
+| Free-Work | freelance, CDI, CDD | `fw` | ✅ | Recherche par mots-clés, valable pour tous les métiers tech, produit, design et data : `https://www.free-work.com/fr/tech-it/jobs?query=<mots-clés>` (ex. `?query=design%20system`). Catégories : `https://www.free-work.com/fr/tech-it/jobs/design`, `https://www.free-work.com/fr/tech-it/jobs/product-design` (`?page=N` pour paginer). Date de publication sur chaque carte. Relaie aussi LeHibou et d'autres plateformes. **Pièges** : une offre expirée affiche « L'offre recherchée a été supprimée ou est expirée », suivi d'offres similaires datées du jour, dont il ne faut pas prendre la date. Les pages de détail écrivent parfois la date au format mois/jour. |
+| FreelanceRadar | freelance | `fr` | ✅ | `https://www.freelanceradar.co/missions/<métier>` et `https://www.freelanceradar.co/missions/<métier>/remote` (ex. `ux-ui-designer`, `graphiste`, `developpeur-backend`), ou par ville : `/missions/paris`. Trié du plus récent au plus ancien, avec des dates relatives (« il y a 2 jours »). **Piège** : beaucoup de petites missions hors de France (budgets en TND ou en $/h), à écarter selon le lieu. |
+| We Work Remotely | CDI, contrat | `wwr` | ✅ | Flux RSS daté par catégorie : `https://weworkremotely.com/categories/remote-design-jobs.rss`, `remote-product-jobs.rss`, `remote-programming-jobs.rss`, `remote-full-stack-programming-jobs.rss`, `remote-front-end-programming-jobs.rss`, `remote-back-end-programming-jobs.rss`, `remote-customer-support-jobs.rss`. Liste complète : `https://weworkremotely.com/remote-job-rss-feed`. Le site demande de garder le lien vers l'offre WWR. **Piège** : la région indiquée (« Anywhere in the World », « USA Only ») ne suffit pas. Ouvre l'offre pour vérifier qu'elle est ouverte à la France ou à l'Europe. |
+| Dribbble Jobs | freelance, CDI | `dr` | ⚠️ | Design uniquement : `https://dribbble.com/jobs?anywhere=true&job_type=freelance`. Trié du plus récent au plus ancien (« Posted 3 days ago »). **Pièges** : l'annonce mise en avant en tête n'a pas de date. Beaucoup d'offres sont réservées aux États-Unis ou relèvent du graphisme pur. |
+| Freelance-Informatique | freelance | `fi` | ⚠️ | `https://www.freelance-informatique.fr/mission-ux-design-2469` (adapter le métier). **Pièges** : ne lis que la section « Les dernières missions … à pourvoir ». La section « … ont aussi candidaté à » contient des missions anciennes. La liste n'a pas de dates. La page de détail indique « Publiée le JJ/MM » sans année, et la référence de la mission commence par la date (AAMMJJ : `261029I002` = 29 octobre 2026). Peu de liens directs dans la liste, et le TJM est rarement affiché. |
+
+## Sources à ne pas mettre dans `sources`
+
+Ces sites peuvent apparaître dans les résultats de recherche web. Une page d'offre précise trouvée ainsi peut passer le contrôle d'ouverture, mais leurs pages de liste ne servent à rien pour Job Radar.
+
+| Source | Pourquoi |
+|---|---|
+| Himalayas | La lecture de l'API et des recherches est refusée (robots). Les copies disponibles datent de plusieurs semaines, et les offres y sont déjà expirées. |
+| Welcome to the Jungle | Listes générées en JavaScript, illisibles. Les pages d'offres remontées par la recherche web sont souvent fermées : « This position is no longer available », « Cette offre n'est plus disponible ». |
+| HelloWork | Recherche refusée (robots). Pages d'offres lisibles. **Piège** : le bloc « Ces offres pourraient aussi vous intéresser » affiche des dates qui ne sont pas celles de l'offre. |
+| France Travail | Recherche refusée (robots). |
+| APEC | Recherche interactive, illisible. |
+| Remotive | Flux public de quelques dizaines d'offres seulement, publié avec 24 h de retard, filtres ignorés. |
+| IxDF Jobs, Collective.work, Crème de la Crème, Wizbii, LeHibou | Pas de liste lisible et datée. Leurs offres remontent par la recherche web (souvent anciennes : « Posted 2 months ago ») ou sont relayées par Free-Work. |
 
 ## Pistes par famille de métiers
 
-- **Design (product, UX/UI, design system, UX research, UX writing)** : Free-Work (design, product-design), FreelanceRadar, Freelance-Informatique, Dribbble, Himalayas, WWR, IxDF, Collective.work, Welcome to the Jungle. Recherches : « mission freelance <métier> remote », « <métier> freelance télétravail », « site:cremedelacreme.io <métier> ».
-- **Développement et data** : Free-Work (catégorie du langage ou du métier), Freelance-Informatique, LeHibou, WWR et Remotive (programming, data), Welcome to the Jungle.
-- **Product management** : Free-Work (product-owner, product-manager), Collective.work, Welcome to the Jungle, Himalayas.
-- **Marketing, growth, contenu** : Welcome to the Jungle, HelloWork, Collective.work, WWR (marketing), FreelanceRadar.
-- **Métiers hors tech** : HelloWork, APEC, France Travail, Welcome to the Jungle, sites spécialisés du secteur.
+- **Design (product, UX/UI, design system, UX research, UX writing)** : Free-Work (recherche par mots-clés + catégories design et product-design), FreelanceRadar (`ux-ui-designer`), WWR (design), Dribbble pour le freelance, Freelance-Informatique.
+- **Développement, data, DevOps** : Free-Work (recherche par langage ou par métier), FreelanceRadar (`developpeur-…`), WWR (programming et ses sous-catégories), Freelance-Informatique.
+- **Product management** : Free-Work (`?query=product%20manager`, `?query=product%20owner`), WWR (product), FreelanceRadar.
+- **Marketing, growth, contenu** : FreelanceRadar, Free-Work si le poste est numérique, WWR (catégories ventes et marketing, voir la liste des flux).
+- **Métiers hors tech** : peu de sources lisibles automatiquement, car HelloWork, France Travail et l'APEC refusent la lecture de leurs recherches. Job Radar s'appuie alors sur les recherches web, vérifiées offre par offre. Dis-le à l'utilisateur pendant la configuration et mets en avant les canaux manuels.
+
+## Recherches web (`searchQueries`)
+
+3 à 5 requêtes courtes, avec le métier, le contrat et le lieu (« mission freelance design system Paris », « lead product designer CDI remote France »). Pendant le passage, le mois et l'année en cours sont ajoutés à chaque requête. Chaque résultat passe le contrôle d'ouverture : la plupart des pages remontées sont anciennes.
 
 ## Canaux à suggérer sans les lire (section « Où chercher aussi »)
 
-Malt (profil et disponibilité à jour), LinkedIn (réseau et alertes), communautés Slack ou Discord du métier, anciens collègues et managers. Job Radar ne s'y connecte pas : ce sont des rappels affichés dans le tableau de bord (`channels` de la config).
+Malt (profil et disponibilité à jour), LinkedIn (réseau et alertes), Welcome to the Jungle (alertes e-mail), Collective.work, communautés Slack ou Discord du métier, anciens collègues et managers. Job Radar ne s'y connecte pas : ce sont des rappels affichés dans le tableau de bord (`channels` de la config).
